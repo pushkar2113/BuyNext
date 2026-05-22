@@ -1,21 +1,21 @@
-import { Text, View } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { fonts } from './assets';
+/* eslint-disable react-native/no-inline-styles */
+import React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { Provider } from 'react-redux';
+
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { RootNavigator } from './core/navigation/RootNavigator';
+import { store } from './store/rootStore';
 
 const App = () => {
   return (
-    <SafeAreaProvider>
-      <SafeAreaView>
-        <View>
-          <Text style={{ fontFamily: fonts.extraBold }}>Extra Bold </Text>
-          <Text style={{ fontFamily: fonts.bold }}>Bold </Text>
-          <Text style={{ fontFamily: fonts.semiBold }}>Semibold </Text>
-          <Text style={{ fontFamily: fonts.medium }}>Medium </Text>
-          <Text style={{ fontFamily: fonts.regular }}>Regular </Text>
-          <Text style={{ fontFamily: fonts.light }}>My App </Text>
-        </View>
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Provider store={store}>
+        <SafeAreaProvider>
+          <RootNavigator />
+        </SafeAreaProvider>
+      </Provider>
+    </GestureHandlerRootView>
   );
 };
 

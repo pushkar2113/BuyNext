@@ -1,5 +1,4 @@
-import { fonts } from "../../assets";
-
+import { fonts } from '../../assets';
 
 export const textStyles = {
   titleLarge: {
